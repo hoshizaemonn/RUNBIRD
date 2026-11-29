@@ -1,0 +1,80 @@
+@font-face {
+  font-family: 'FV Mincho';
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/fv-mincho.ttf) format('truetype');
+}
+
+#main-img {
+  position:relative; isolation:isolate; width:100%; height:100vh; min-height:0;
+  overflow:hidden; background:#111; color:#fff; touch-action:pan-y;
+  font:400 16px/1.6 'FV Mincho','Hiragino Mincho ProN',serif;
+}
+.fv-panel,.fv-photo {position:absolute;inset:0}
+.fv-panel {opacity:0;pointer-events:none;transition:opacity .4s linear}
+.fv-panel[aria-hidden="false"] {opacity:1;z-index:1}
+.fv-photo {background-size:cover;background-position:top center;background-repeat:no-repeat}
+.fv-panel-1 .fv-photo {background-image:url("img/fv-1_実写合成.jpg")}
+.fv-panel-2 .fv-photo {background-image:url("img/fv-2_実写合成.jpg")}
+.fv-panel-3 .fv-photo {background-image:url("img/fv-3_実写合成.jpg")}
+.fv-panel[aria-hidden="false"] .fv-photo {animation:fv-focus .5s linear, fv-zoom 4s linear both}
+@keyframes fv-focus {from{filter:blur(20px)}to{filter:blur(0)}}
+@keyframes fv-zoom {from{transform:scale(1.05)}to{transform:scale(1)}}
+.fv-emblem,.fv-message,.fv-details {position:absolute;transform:translate(-50%,-50%);margin:0}
+.fv-emblem {width:35%;aspect-ratio:1;left:50%;top:50%;display:grid;place-items:center;container-type:inline-size}
+.fv-mark {display:block;width:100%;height:auto;object-fit:contain}
+.fv-emblem>.fv-mark {width:47%;position:relative;top:4%}
+.fv-ring {position:absolute;inset:0;animation:fv-orbit 50s linear infinite;font:400 3.45cqw/1 'Gilda Display',Georgia,serif}
+.fv-ring>span {position:absolute;inset:0;text-align:center;transform:rotate(var(--angle));background:linear-gradient(115deg,#fff 32%,#b9a47a 76%);background-clip:text;color:transparent}
+@keyframes fv-orbit {to{transform:rotate(360deg)}}
+.fv-message {width:30%;left:70%;top:50%;text-align:center}
+.fv-shine {display:block;position:relative;width:30%;margin:0 auto 16px}
+.fv-shine:after {content:"";position:absolute;inset:0;mask:url("img/logo_white.svg") center/contain no-repeat;background:linear-gradient(110deg,transparent 40%,#fff7df 48%,transparent 56%) 120% 0/320% 100% no-repeat}
+.fv-panel[aria-hidden="false"] .fv-shine:after {animation:fv-glint 2.6s ease-out both}
+@keyframes fv-glint {0%,18%{background-position:120% 0}70%,100%{background-position:-30% 0}}
+.fv-shine .fv-mark {opacity:.85}
+.fv-type,.fv-details li {background:linear-gradient(125deg,#fff 15%,#f0e9db 58%,#b9a47a);background-clip:text;color:transparent}
+.fv-message p,.fv-details h2,.fv-details p,.fv-details li {font-family:'FV Mincho','Hiragino Mincho ProN',serif;font-weight:400}
+.fv-message p {font-size:clamp(20px,2.35vw,48px);line-height:1.75;letter-spacing:.035em}
+.fv-message p span,.fv-details h2 span {display:inline-block;white-space:nowrap}
+.fv-details {width:35%;left:27%;top:55%}
+.fv-details h2 {font-size:clamp(25px,3.2vw,60px);line-height:1.5;letter-spacing:.035em}
+.fv-details ul {padding:0 0 0 14px;margin:19px 0 16px;border-left:1px solid #c0ae8e;list-style:none}
+.fv-details li {font-size:clamp(16px,1.16vw,22px);line-height:1.85}
+.fv-details>p {font-size:clamp(17px,1.55vw,25px);letter-spacing:.1em}
+.fv-chapter {position:absolute;z-index:2;right:80px;bottom:40px;width:100px;text-align:center;font:400 22px/1 'Gilda Display',Georgia,serif}
+.fv-chapter i {font-size:.88em;color:#e5d9be}
+.fv-chapter span {display:block;font-size:clamp(45px,5.4vw,84px);line-height:.96}
+.fv-numbers {position:absolute;z-index:2;right:1.6%;bottom:13%;display:grid;gap:14px}
+.fv-numbers button,.fv-pause {position:relative;display:grid;place-items:center;background:transparent;border:0;color:#a7a7a7;cursor:pointer;font:400 16px 'Gilda Display',Georgia,serif}
+.fv-numbers button {width:48px;height:48px;padding:0}
+.fv-numbers svg {position:absolute;inset:0;transform:rotate(-90deg);width:100%;height:100%;fill:none;stroke:#dfd6c4;stroke-width:1;stroke-dasharray:100;stroke-dashoffset:100}
+.fv-numbers [aria-pressed=true] {color:white}
+.fv-numbers [aria-pressed=true] svg {animation:fv-progress 4s linear forwards}
+@keyframes fv-progress {to{stroke-dashoffset:0}}
+.fv-pause {z-index:3;position:absolute;right:158px;bottom:26px;width:32px;height:32px;color:#eee}
+#main-img[data-paused] *,#main-img[data-paused] :after {animation-play-state:paused}
+@media(max-width:767px) {
+ #main-img {height:90vh}
+ .fv-emblem {width:70%}
+ .fv-message {width:60%;left:50%;top:55%}
+ .fv-shine {width:38%;margin-bottom:20px}
+ .fv-message p {font-size:clamp(17px,4.8vw,30px);line-height:1.7}
+ .fv-details {width:70%;left:50%;top:55%}
+ .fv-details h2 {font-size:clamp(24px,7.1vw,42px)}
+ .fv-details ul {margin:12px 0;padding-left:10px}
+ .fv-details li {font-size:16px;line-height:1.75}
+ .fv-numbers {display:none}
+ .fv-chapter {width:60px;right:5%;bottom:5%;font-size:16px}
+ .fv-chapter span {font-size:44px}
+ .fv-pause {right:calc(5% + 66px);bottom:5%}
+ .fv-panel-1 .fv-photo {background-position:49.5% top}
+ .fv-panel-2 .fv-photo {background-position:32% top}
+ .fv-panel-3 .fv-photo {background-position:70% top}
+}
+@media(prefers-reduced-motion:reduce) {
+ #main-img *,#main-img :after {animation:none!important;transition:none!important}
+}
+.fv-message p {font-size:clamp(20px,2.68vw,50px)}
+.fv-details li {text-wrap:balance}
+@media(max-width:767px){.fv-message p{font-size:clamp(18px,5.25vw,34px)}}

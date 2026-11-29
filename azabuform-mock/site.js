@@ -49,36 +49,6 @@ const reveal = new IntersectionObserver(entries => {
   }
 });
 document.querySelectorAll('.feature,.menucards article,.heading,.story').forEach(el=>reveal.observe(el));
-const slides = [...document.querySelectorAll('.slide')];
-if(slides.length) {
-  const dots = [...document.querySelectorAll('.pagination [aria-pressed]')];
-  const pause = document.querySelector('.pause');
-  let current = 0, timer;
-  let playing = !matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function display(i) {
-    current=(i+slides.length)%slides.length;
-    slides.forEach((el,j)=>el.setAttribute('aria-hidden',String(j!==current)));
-    dots.forEach((el,j)=>el.setAttribute('aria-pressed',String(j===current)));
-    document.querySelector('.chapter b').textContent=String(current+1).padStart(2,'0');
-  }
-  function restart() {
-    clearInterval(timer);
-    if(playing && !document.hidden) timer=setInterval(()=>display(current+1),4000);
-    pause.textContent=playing?'Ⅱ':'▷';
-    pause.setAttribute('aria-label',playing?'自動再生を停止':'自動再生を開始');
-  }
-  dots.forEach((el,i)=>el.addEventListener('click',()=>{display(i);restart()}));
-  pause.addEventListener('click',()=>{playing=!playing;restart()});
-  let startX;
-  const hero=document.querySelector('.cinema');
-  hero.addEventListener('touchstart',event=>{startX=event.changedTouches[0].clientX},{passive:true});
-  hero.addEventListener('touchend',event=>{
-    const delta=event.changedTouches[0].clientX-startX;
-    if(Math.abs(delta)>60){display(current+(delta<0?1:-1));restart()}
-  },{passive:true});
-  document.addEventListener('visibilitychange',restart);
-  restart();
-}
 const cinema = document.querySelector('.cinema');
 if(cinema) new IntersectionObserver(([entry]) => {
   cinema.classList.toggle('in-view',entry.intersectionRatio > 0.6);

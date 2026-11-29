@@ -2,18 +2,7 @@
 header .brandlink{display:block;width:136px;margin-right:auto}
 header .headbook{padding-inline:10px;white-space:nowrap}
 .page-index header:not(.scrolled){background:#111}
-.cinema{margin-top:80px;height:calc(100svh - 80px);min-height:535px;max-height:980px;background:#111}
-.slide{display:grid;grid-template-columns:52% 48%;grid-template-rows:100%;align-items:center}
-.slide>img{position:static;z-index:auto;grid-column:2;grid-row:1;width:100%;height:100%;object-position:50% 53%;max-width:1100px}
-.slide .screenword{grid-column:1;grid-row:1;width:85%;margin:0;justify-self:center;text-shadow:none}
-.screenword h1{width:min(75%,350px);margin:0 auto 24px}
-.fvlead{font:600 clamp(22px,2.2vw,36px)/1.75 var(--serif);letter-spacing:.07em}
-.opening{margin:20px auto 0;font-size:16px}
-.slidebrand{font-family:var(--en);letter-spacing:.2em;color:#c5b493;font-size:14px}.slide2 .statement{margin-top:20px}
-.slide3 .screenword ul{max-width:24em;margin:24px auto}
-.chapter{right:auto;left:4vw;bottom:25px;display:flex;align-items:baseline;gap:10px}
-.chapter em{font-size:16px}.chapter b{font-size:38px}
-.pagination{right:calc(48% + 22px);bottom:24px;display:flex;gap:3px}
+
 .featurepanel{display:grid;grid-template-columns:40% 60%;align-items:start;background:#f5f4f1 url(img/marble-light.jpg) center/1000px auto;color:#161616}
 .featurephoto{position:sticky;top:80px;height:calc(100svh - 80px);min-height:420px;display:grid;place-items:end center}
 .featurephoto>img:first-child{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
@@ -57,14 +46,12 @@ footer{display:block;padding:70px 5% 25px;background:#101010}
 .instalink{width:42px;height:42px;display:grid;place-items:center}.instalink i{width:25px;height:25px;border:2px solid;border-radius:7px;position:relative}.instalink i:before{content:"";position:absolute;inset:5px;border:2px solid;border-radius:50%}.instalink i:after{content:"";position:absolute;right:3px;top:3px;width:3px;height:3px;background:white;border-radius:50%}
 footer nav{display:flex;justify-content:center;margin:45px 0 25px;gap:3.5vw}footer .copyline{text-align:center;font-size:13px}
 @media(max-width:780px){
-.cinema{min-height:540px}.slide{grid-template-columns:1fr;grid-template-rows:52% 48%}.slide>img{grid-column:1;grid-row:1;object-position:50% 57%}.slide .screenword{grid-row:2;width:90%;align-self:center;padding-bottom:30px}
-.screenword h1{width:clamp(162px,27vw,215px);margin-bottom:8px}.fvlead{font-size:20px;line-height:1.45}.opening{margin-top:12px}
-.pagination{right:4%;bottom:8px}.chapter{bottom:9px}.chapter b{font-size:25px}.chapter em{font-size:13px}
+
 .featurepanel,.journal,.footcols{grid-template-columns:1fr}.featurephoto{position:relative;top:auto;height:350px;min-height:0}.featurephoto>img:first-child{object-position:center 44%}.featurephoto .mark{margin-bottom:15px;width:148px}.featurebody{padding:55px 6%}
 .journal>div{padding:60px 7%}.footcols{gap:26px}.footlogo{width:200px}.mapframe{min-height:150px}footer nav{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}footer{padding-bottom:65px}
 }
 @media(max-width:650px){
-header .brandlink{width:126px}.cinema{height:calc(91svh - 90px);min-height:525px}
+header .brandlink{width:126px}
 .coursecards,.courseprice{grid-template-columns:1fr}.courseprice:nth-of-type(even)>img{order:0}
 .courseprice{gap:10px}.courseprice>img{aspect-ratio:1.4}.featurebody .heading>span{font-size:42px}.featureset{gap:28px 12px}.featureset h3{font-size:18px}.coursecards{gap:40px}
 .footactions .button{min-width:140px}.accesspics{width:100%}
@@ -72,4 +59,29 @@ header .brandlink{width:126px}.cinema{height:calc(91svh - 90px);min-height:525px
 .more{position:relative;padding-inline:28px}.chev{position:absolute;right:15px;top:50%;transform:translateY(-50%);font:21px var(--en)}
 .featurephoto:after{content:"";position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#1119);pointer-events:none}
 .featurephoto .mark{background:none;z-index:1}
-@media(max-width:650px){.cinema{height:calc(90svh - 103px)}}
+
+.cinema h1 .mark{width:clamp(195px,32vw,450px);height:auto;margin:0 auto 14px}
+.featurephoto{place-items:center;isolation:isolate}
+.featurephoto:after{inset:0;background:rgba(0,0,0,.5)}
+.featurephoto .mark{align-self:center;width:min(76%,360px);padding:0;margin:0;z-index:1}
+.featurephoto .image-note,.featureset .image-note{position:absolute;z-index:2;right:8px;bottom:8px;margin:0;padding:2px 7px;background:#151515cf;color:white;font:12px/1.5 sans-serif}
+.featureset figure{margin:0;position:relative}
+@media(max-width:780px){.featurephoto .mark{width:min(62%,260px)}.featurephoto>img:first-child{object-position:50% 54%}}
+
+/* Use the original door band as the focal point; the HTML lockup sits below it. */
+.cinema .screenword{padding:14px 22px;background:rgba(12,12,12,.66);text-shadow:none}
+.slide1 .screenword{position:absolute;top:60%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;margin:0}
+.cinema .slide1 h1 .mark{width:clamp(126px,12vw,174px);margin:0 auto 5px}
+.slide2>img{object-position:32% center}
+.slide3>img{object-position:69% center}
+.cinema .chapter{filter:drop-shadow(0 1px 3px #171717)}
+@media(max-width:650px){
+  .cinema .screenword{padding:10px 13px}
+  .slide1 .screenword{top:61%}
+  .slide1 .opening{letter-spacing:.04em}
+}
+@media(max-aspect-ratio:3/4){
+  /* Fit the complete glass door on narrow screens. Only its surrounding fill is blurred. */
+  .slide1:before{content:"";position:absolute;inset:-18px;background:url("img/door.jpg") center/cover;filter:blur(18px);z-index:-2}
+  .slide1>img{width:237.04%;max-width:none;height:auto;aspect-ratio:16/9;max-height:100%;object-fit:contain;left:50%;top:50%;transform:translate(-50%,-50%)}
+}
