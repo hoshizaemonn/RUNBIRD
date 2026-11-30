@@ -1,0 +1,88 @@
+/* Shared booking controls */
+.line-icon {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 24px; height: 22px; border-radius: 6px; background: #06c755;
+  color: #113921; font: 800 8px/1 Arial,sans-serif; letter-spacing: -.03em;
+}
+.line-icon::after { content: ""; position: absolute; left: 4px; bottom: -2px; border: 3px solid transparent; border-top-color: #06c755; transform: skewX(-26deg); }
+.button.line-book { gap: 7px; color: #fff; background: #141414; border: 1px solid #ddd; }
+.footactions { display: flex; flex-wrap: wrap; gap: 8px; }
+.footactions .button { min-width: 0; padding: 8px 12px; font-size: 15px; }
+.fixed > a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: inherit; color: inherit; }
+.fixed > .fixed-line { display: none; }
+
+@media (min-width: 1180px) {
+  header .headbook { display: none; }
+  header .booking { margin-left: 12px; }
+  header #bookmenu { position: static; width: auto; padding: 0; border: 0; background: none; }
+  header .bookways { display: flex; gap: 4px; }
+  header .bookways .button { padding: 6px 10px; min-height: 42px; gap: 6px; font-size: 13px; letter-spacing: 0; }
+}
+@media (max-width: 900px) {
+  .fixed:not([hidden]), .page-index:has(.cinema.in-view) .fixed:not([hidden]) {
+    display: grid; grid-template-columns: 1fr 1fr; right: 0; bottom: 0; width: 100%;
+    height: calc(48px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-radius: 0; visibility: visible; font-size: 16px;
+  }
+  .fixed > .fixed-line { display: flex; gap: 8px; background: #161616; color: #fff; border: 1px solid #b6b6b6; }
+}
+
+/* Google Maps */
+.foot-map { min-width: 0; }
+.map iframe, .foot-map iframe { display: block; width: 100%; border: 1px solid #585858; background: #242424; filter: grayscale(1) invert(.92) contrast(.9); }
+.foot-map iframe { height: clamp(208px, 18vw, 305px); }
+.maplink { font-size: 16px; text-underline-offset: 4px; }
+#map { padding: 0 0 20px; margin-inline: auto; max-width: 1160px; }
+#map iframe { height: clamp(310px, 39vw, 430px); }
+
+/* Menu cards */
+#menu-list { width: 100%; max-width: none; background: #0b0b0b; padding-inline: max(5%, calc((100% - 1230px)/2)); }
+#menu-list .heading small { display: block; margin-top: 5px; font: 14px/1.5 var(--en); letter-spacing: .09em; color: #c4b394; }
+.coursecards { gap: clamp(20px, 2.6vw, 42px); }
+.coursecards article { display: flex; flex-direction: column; min-width: 0; background: #151515; }
+.coursecards article > img, .courseprice > img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+.course-inner { flex: 1; display: flex; flex-direction: column; padding: 0 clamp(18px, 2.1vw, 32px) 26px; }
+.course-inner .coursehead { gap: 12px; margin: 22px 0 8px; }
+.course-inner .coursehead i { flex: none; width: 28px; height: 34px; }
+.course-inner .coursehead h3 { font-size: clamp(23px, 2.25vw, 34px); }
+.course-inner .coursehead small { color: #c2af89; }
+.course-time { margin: 3px 0 10px; color: #eee; font-size: 16px; }
+.course-time + p { margin: 0 0 16px; line-height: 1.85; }
+.course-rec { margin: auto 0 20px; background: #242424; padding: 17px clamp(12px, 1.3vw, 20px); }
+.course-rec h4 { margin: 0 0 8px; font-size: 16px; font-weight: 500; }
+.course-rec h4 span { color: #c2af89; }
+.course-rec ul { margin: 0; padding-left: 1.3em; line-height: 1.85; }
+.course-detail { display: grid; grid-template-columns: 36px 1fr 14px; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #aaa; color: white; font: 500 16px/1.6 var(--serif); }
+.course-detail i { display: grid; place-items: center; height: 36px; width: 36px; border: 1px solid #aaa; border-radius: 50%; font: 22px Georgia,serif; }
+.course-detail small { display: block; font: 11px/1.5 var(--en); letter-spacing: .15em; }
+.course-detail b { font: 24px var(--en); }.course-detail:hover { background: #282828; text-decoration: none; }
+@media (max-width: 767px) { .coursecards { grid-template-columns: 1fr; } }
+
+/* Instagram profile and original post images */
+.ig-feed { max-width: 780px; margin: auto; padding: clamp(12px, 2.5vw, 28px); color: #eee; background: #141414; border: 1px solid #424242; }
+.ig-profile { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin-bottom: 18px; }
+.ig-avatar { display: grid; place-items: center; width: 56px; height: 56px; background: #050505; border: 1px solid #888; border-radius: 50%; }
+.ig-avatar img { width: 85%; }
+.ig-profile strong { font: 600 20px/1.4 Arial,sans-serif; }.ig-profile p { font-size: 16px; line-height: 1.5; }
+.ig-follow, .ig-bottom { display: inline-flex; align-items: center; justify-content: center; padding: 7px 14px; border: 1px solid #aaa; border-radius: 4px; font-size: 16px; }
+.ig-follow { color: #111; background: #f6f6f4; font-weight: 550; white-space: nowrap; }
+.ig-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px; background: #333; }
+.ig-grid > a { position: relative; display: block; }
+.ig-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center; }
+.ig-grid .ig-hover { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; color: #fff; background: #0008; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.ig-grid a:is(:hover,:focus-visible) .ig-hover { opacity: 1; }
+.ig-bottom { display: flex; gap: 9px; width: fit-content; margin: 19px auto 0; }
+@media (max-width: 600px) {
+  .ig-feed { padding: 12px; }
+  .ig-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ig-profile { grid-template-columns: 38px 1fr auto; gap: 8px; }
+  .ig-avatar { width: 38px; height: 38px; }.ig-profile p { grid-column: 1/-1; padding-top: 3px; }
+  .ig-profile > div { display: contents; }.ig-profile strong { grid-column: 2; grid-row: 1; font-size: 17px; }
+  .ig-follow { grid-column: 3; grid-row: 1; padding: 4px 8px; font-size: 14px; }
+}
+@media (max-width: 400px) {
+  .course-detail { grid-template-columns: 28px 1fr 10px; gap: 8px; padding-inline: 10px; }
+  .course-detail i { width: 28px; height: 28px; }
+}
+/* Reserve the original post proportions while photos above the menu load. */
+.concerns img.post { aspect-ratio: 4/5; }

@@ -26,16 +26,20 @@ lowerSections.forEach(section => observer.observe(section));
 
 const bookButton = document.querySelector('.headbook');
 const bookMenu = document.querySelector('#bookmenu');
+const inlineBooking = matchMedia("(min-width: 1180px)");
 function showBooking(open) {
+  open = open || inlineBooking.matches;
   bookButton.setAttribute('aria-expanded',String(open));
   bookMenu.hidden = !open;
 }
+inlineBooking.addEventListener('change', () => showBooking(false));
+showBooking(false);
 bookButton.addEventListener('click', () => showBooking(bookMenu.hidden));
 document.addEventListener('click', event => {
   if (!event.target.closest('.booking') || event.target.closest('a')) showBooking(false);
 });
 document.addEventListener('keydown', event => {
-  if(event.key === 'Escape' && !bookMenu.hidden) {
+  if(event.key === 'Escape' && !bookMenu.hidden && !inlineBooking.matches) {
     showBooking(false);
     bookButton.focus();
   }
