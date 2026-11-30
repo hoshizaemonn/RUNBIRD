@@ -1,0 +1,74 @@
+@font-face {
+  font-family: 'Campaign Mincho';
+  src: url('fonts/campaign-mincho.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+}
+
+#campaign { scroll-margin-top: 12px; }
+.campaign-banner {
+  --campaign-paper: linear-gradient(110deg, #fff 8%, #f0e8d5 55%, #b9a47a);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 320px;
+  aspect-ratio: 2.6;
+  margin-inline: auto;
+  padding: 32px clamp(28px, 5vw, 76px);
+  border: 1px solid #b9a47a;
+  background: #151515;
+  color: #f4f1eb;
+  font: 400 16px/1.5 'Gilda Display', 'Campaign Mincho', serif;
+}
+.campaign-banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 30%;
+  background: linear-gradient(to right, #151515, transparent 33%),
+              url('img/campaign-bed.jpg') center 68% / cover no-repeat;
+  transition: filter .28s ease;
+}
+@media (hover: hover) {
+  .campaign-banner:hover::before { filter: brightness(1.18); }
+}
+.campaign-banner:hover { text-decoration: none; }
+.campaign-banner:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.campaign-copy { width: max-content; max-width: 100%; }
+.campaign-kicker, .campaign-copy h3, .campaign-price {
+  width: fit-content;
+  background: var(--campaign-paper);
+  background-clip: text;
+  color: transparent;
+}
+.campaign-kicker { display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 1.3; letter-spacing: .16em; }
+.campaign-kicker::before { content: ""; width: 32px; height: 1px; background: #b9a47a; }
+.campaign-copy h3 { margin: 12px 0 4px; font: inherit; font-size: clamp(44px, 5.2vw, 69px); letter-spacing: .08em; line-height: 1.2; }
+.campaign-course { margin: 0; font-size: clamp(22px, 2.1vw, 29px); letter-spacing: .06em; }
+.campaign-course span { font-size: 1.2em; }
+.campaign-terms { display: flex; align-items: baseline; gap: 25px; margin: 20px 0 0; padding-top: 14px; border-top: 1px solid #b9a47a80; }
+.campaign-terms div { padding: 0; border: 0; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.campaign-terms dt, .campaign-terms dd { margin: 0; font-size: 16px; font-weight: 400; }
+.campaign-terms .campaign-price { font-size: 32px; line-height: 1; }
+.campaign-action { position: absolute; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 12px; color: #fff; }
+.campaign-action i { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #e6dcc3; border-radius: 50%; }
+.campaign-action i::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 1px 1px 0 0; transform: translateX(-2px) rotate(45deg); }
+.campaign-note { padding: 0 6px; margin: 18px auto 0; text-align: center; font-size: 16px; line-height: 1.8; color: #e8e8e8; text-wrap: balance; }
+
+@media (max-width: 640px) {
+  .campaign-note span { display: inline-block; }
+  .campaign-banner { aspect-ratio: auto; min-height: 390px; padding: clamp(142px, 41vw, 215px) 24px 59px; align-items: end; }
+  .campaign-banner::before { inset: 0 0 auto; height: 64%; background: linear-gradient(to top, #151515 0%, transparent 64%), url('img/campaign-bed.jpg') center 70% / cover no-repeat; }
+  .campaign-copy h3 { font-size: clamp(42px, 10.8vw, 56px); }
+  .campaign-kicker { font-size: 14px; }
+  .campaign-course { font-size: 23px; }
+  .campaign-terms { width: 100%; gap: 22px; margin-top: 13px; padding-top: 12px; }
+  .campaign-action { right: 18px; bottom: 12px; gap: 8px; }
+  .campaign-action i { width: 30px; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-banner::before { transition: none; }
+}
